@@ -13,6 +13,7 @@ import com.nikolagrujic.tradingsimulator.util.JwtUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.context.event.EventListener;
 import org.springframework.http.ResponseEntity;
@@ -36,6 +37,8 @@ import java.util.UUID;
 
 @Service
 public class UserService implements UserDetailsService {
+    @Value("$skip.email.validation")
+    private Boolean skipValidation;
     private final UserRepository userRepository;
     private final ResetPasswordTokenRepository tokenRepository;
     private final PortfolioService portfolioService;
@@ -82,7 +85,13 @@ public class UserService implements UserDetailsService {
             );
         }
         user.setPassword(passwordEncoder.encode(user.getPassword()));
-        user.setEmailVerified(false);
+        if (skipValidation){
+            LOGGER.info("Skipping User Validation");
+            user.setEmailVerified(true);
+        }
+        else{
+            user.setEmailVerified(false);
+        }
         userRepository.save(user);
         LOGGER.info("User {} registered successfully", user.getEmail());
         portfolioService.createUserPortfolio(user);

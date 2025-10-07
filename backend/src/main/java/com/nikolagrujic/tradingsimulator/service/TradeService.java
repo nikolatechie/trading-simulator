@@ -11,6 +11,7 @@ import com.nikolagrujic.tradingsimulator.dto.TradeOrder;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.ApplicationContext;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -24,6 +25,8 @@ import java.time.ZoneId;
 
 @Service
 public class TradeService {
+    @Value("${allow.afterhour.trading}")
+    private Boolean allowAfterHours;
     private final PortfolioService portfolioService;
     private final ApplicationContext applicationContext;
     private final TransactionService transactionService;
@@ -69,6 +72,10 @@ public class TradeService {
 
         // Convert the local date and time to the New York time zone
         LocalDateTime dateTime = LocalDateTime.now(marketTimeZone);
+        if (allowAfterHours){
+            //Do Nothing!
+            return;
+        }
 
         if (dateTime.getDayOfWeek().equals(DayOfWeek.SATURDAY) || dateTime.getDayOfWeek().equals(DayOfWeek.SUNDAY)) {
             throw new InvalidOrderException("The market is closed. It will open on Monday at 9:30am.");
