@@ -30,7 +30,7 @@ const getMarketOpenClose = () => {
   const dayOfWeek = dateTime.getDay();
   const hour = dateTime.getHours();
   const minutes = dateTime.getMinutes();
-
+/* *** DISABLING MARKET HOURS CHECK ***
   if (dayOfWeek === 0 || dayOfWeek === 6) {
     // Sunday or Saturday
     return {
@@ -68,6 +68,7 @@ const getMarketOpenClose = () => {
       ),
     };
   }
+  */
   const closeDateTime = new Date(dateTime);
   closeDateTime.setHours(16, 0);
   const diff = getHourMinuteDifference(dateTime, closeDateTime);

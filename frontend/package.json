@@ -16,6 +16,7 @@
     "fsevents": "^2.3.2",
     "localforage": "^1.10.0",
     "match-sorter": "^6.3.1",
+    "newrelic": "^13.4.0",
     "react": "17.0.2",
     "react-dom": "17.0.2",
     "react-router-dom": "^6.10.0",
@@ -49,6 +50,6 @@
     ]
   },
   "devDependencies": {
-    "@babel/plugin-transform-private-property-in-object": "^7.24.6"
+    "@babel/plugin-transform-private-property-in-object": "^7.24.6",
   }
 }
