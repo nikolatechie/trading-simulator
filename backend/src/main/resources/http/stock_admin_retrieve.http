@@ -1,0 +1,32 @@
+POST http://localhost:8080/api/admin/stocks/retrieve-manual
+Accept: text/plain
+# If authentication is required, uncomment and set token:
+# Authorization: Bearer <your_token_here>
+
+# No request body needed.
+# Example curl:
+# curl -X POST "http://localhost:8080/api/admin/stocks/retrieve-manual" -H "Accept: text/plain"
+# 1) Obtain token (example login endpoint; adjust path/fields to your API)
+###
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "password"
+}
+###
+# 2) Use token from login response:
+# Authorization: Bearer <token>
+
+# If using an API key header, uncomment/set accordingly:
+# X-API-Key: <your_api_key>
+
+# No request body needed for the retrieve call.
+
+# Examples (curl):
+# Basic:
+# curl -X POST "http://localhost:8080/api/admin/stocks/retrieve" -H "Accept: text/plain" -H "Authorization: Basic YWRtaW46cGFzc3dvcmQ="
+# JWT:
+# TOKEN=$(curl -s -X POST "http://localhost:8080/api/auth/login" -H "Content-Type: application/json" -d '{"username":"admin","password":"password"}' | jq -r '.token')
+# curl -X POST "http://localhost:8080/api/admin/stocks/retrieve" -H "Accept: text/plain" -H "Authorization: Bearer $TOKEN"
